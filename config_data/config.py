@@ -1,3 +1,22 @@
+"""
+Конфигурационный модуль config загружает и валидирует переменные окружения из файла .env,
+необходимые для работы бота и интеграции с внешними сервисами, определяет набор стандартных и пользовательских команд.
+
+Требования:
+- Файл .env с необходимыми переменными.
+- Установленный пакет python-dotenv.
+
+Переменные окружения:
+- BOT_TOKEN — токен Telegram-бота
+- RAPID_API_KEY — ключ доступа к RapidAPI
+- RAPID_API_HOST_BOOKING_COM — адрес API Booking.com
+- RAPID_API_HOST_WEATHER — адрес API Weather
+
+Команды:
+- DEFAULT_COMMANDS — стандартные команды бота
+- CUSTOM_COMMANDS  — пользовательские команды бота
+"""
+
 import os
 from dotenv import load_dotenv, find_dotenv
 
@@ -14,8 +33,8 @@ RAPID_API_KEY = os.getenv("RAPID_API_KEY")
 if RAPID_API_KEY is None:
     exit("Ключ от API отсутствует в переменных окружения")
 
-RAPID_API_HOST_HOTELS = os.getenv("RAPID_API_HOST_HOTELS")
-if RAPID_API_HOST_HOTELS is None:
+RAPID_API_HOST_BOOKING_COM = os.getenv("RAPID_API_HOST_BOOKING_COM")
+if RAPID_API_HOST_BOOKING_COM is None:
     exit(
         "IP-адрес сервера, на котором размещен API Booking.com, отсутствует в переменных окружения"
     )
@@ -45,7 +64,7 @@ CUSTOM_COMMANDS = (
     ),
     (
         "event_search",
-        "Отобразить список мероприятий в городе в указанный период",
+        "Отобразить список развлекательных мероприятий в городе в указанный период",
     ),
     ("weather_forecast", "Отобразить погоду в городе в указанный период"),
 )
